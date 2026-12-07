@@ -67,28 +67,22 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
-            agent {
-                label 'deploy-agent'
-            }
+        
+stage('Deploy') {
+    agent { label 'Deploy-Agent' }
 
-            steps {
-                echo 'Starting Deployment Stage'
+    steps {
+        echo 'Starting Deployment Stage'
 
-                unstash 'website-files'
+        unstash 'build-files'
 
-                sh '''
-                    cp -r dist/. /usr/share/nginx/html/
+        sh '''
+        docker cp dist/. nginx-server:/usr/share/nginx/html/
+        '''
 
-                    chmod -R a+rX /usr/share/nginx/html/
-
-                    echo "Deployment completed"
-                    ls -l /usr/share/nginx/html
-                '''
-
-                echo 'Website deployed to Nginx'
-            }
-        }
+        echo 'Deployment completed successfully'
+    }
+    }
     }
 
     post {
