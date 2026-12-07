@@ -76,12 +76,12 @@ stage('Deploy') {
         unstash 'build-files'
 
         sh '''
-        docker cp dist/. nginx-server:/usr/share/nginx/html/
+            cp -r dist/. /deployment/
+            echo "Deployment completed successfully"
         '''
+    }
+}
 
-        echo 'Deployment completed successfully'
-    }
-    }
     }
 
     post {
