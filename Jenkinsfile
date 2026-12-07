@@ -58,7 +58,7 @@ pipeline {
                     test -f dist/index.html
                     test -f dist/build-info.txt
 
-                    grep -q "Middleware Operations Dashboard" dist/index.html
+                    grep -q "Created By Veeresh Harihar" dist/index.html
 
                     echo "All tests passed successfully"
                 '''
