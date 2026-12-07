@@ -32,8 +32,7 @@ pipeline {
                     ls -l dist
                 '''
 
-                stash name: 'website-files',
-                      includes: 'dist/**'
+                stash name: 'build-files', includes: 'dist/**'
 
                 archiveArtifacts artifacts: 'dist/**',
                                  fingerprint: true
@@ -50,7 +49,7 @@ pipeline {
             steps {
                 echo 'Starting Test Stage'
 
-                unstash 'website-files'
+                unstash 'build-files'
 
                 sh '''
                     echo "Checking deployment files"
